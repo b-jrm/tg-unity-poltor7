@@ -1,0 +1,1040 @@
+fileFormatVersion: 2
+guid: b1ca14d8275f6eb48ae504085715437b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6271297882562881661
+    second: BackSpace01_0
+  - first:
+      213: -6965069390374696382
+    second: BackSpace01_1
+  - first:
+      213: 4623535332387838393
+    second: BackSpace01_2
+  - first:
+      213: -8372348825235781286
+    second: BackSpace01_3
+  - first:
+      213: -6808627439643202163
+    second: BackSpace01_4
+  - first:
+      213: 4856044110100669011
+    second: BackSpace01_5
+  - first:
+      213: 5773255364872743646
+    second: BackSpace01_6
+  - first:
+      213: 3742360110552880627
+    second: BackSpace01_7
+  - first:
+      213: 4436176882326510194
+    second: BackSpace01_8
+  - first:
+      213: 8043045501348918214
+    second: BackSpace01_9
+  - first:
+      213: -8115177541988185107
+    second: BackSpace01_10
+  - first:
+      213: -7304782915229512324
+    second: BackSpace01_11
+  - first:
+      213: 5817489034754420134
+    second: BackSpace01_12
+  - first:
+      213: 5065497101255261861
+    second: BackSpace01_13
+  - first:
+      213: 3328792334222143563
+    second: BackSpace01_14
+  - first:
+      213: -5319848250523668163
+    second: BackSpace01_15
+  - first:
+      213: -954143382459499558
+    second: BackSpace01_16
+  - first:
+      213: 3111373187795383700
+    second: BackSpace01_17
+  - first:
+      213: -7138561834421871650
+    second: BackSpace01_18
+  - first:
+      213: 2266088892067811397
+    second: BackSpace01_19
+  - first:
+      213: 4434744498233838960
+    second: BackSpace01_20
+  - first:
+      213: 2195936142393543112
+    second: BackSpace01_21
+  - first:
+      213: 2381993355287951989
+    second: BackSpace01_22
+  - first:
+      213: 6690489076200221142
+    second: BackSpace01_23
+  - first:
+      213: -6981829852243854485
+    second: BackSpace01_24
+  - first:
+      213: -6855705567262164032
+    second: BackSpace01_25
+  - first:
+      213: -8197668509369077875
+    second: BackSpace01_26
+  - first:
+      213: 1574165166819255302
+    second: BackSpace01_27
+  - first:
+      213: -3878121457612299043
+    second: BackSpace01_28
+  - first:
+      213: -3669945451845850083
+    second: BackSpace01_29
+  - first:
+      213: 5498597781634208863
+    second: BackSpace01_30
+  - first:
+      213: 484952728271147328
+    second: BackSpace01_31
+  - first:
+      213: -607629597794112880
+    second: BackSpace01_32
+  - first:
+      213: 8140377792488113342
+    second: BackSpace01_33
+  - first:
+      213: -837589609700908173
+    second: BackSpace01_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BackSpace01_0
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 648
+        width: 362
+        height: 412
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78e1da8230280750800000000000000
+      internalID: 6271297882562881661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_1
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 776
+        width: 165
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a05ceba4a175f90800000000000000
+      internalID: -6965069390374696382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_2
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 885
+        width: 81
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9d17563e81a2040800000000000000
+      internalID: 4623535332387838393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_3
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 790
+        width: 273
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5989202a117fcb80800000000000000
+      internalID: -8372348825235781286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_4
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 878
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8de614da65e281a0800000000000000
+      internalID: -6808627439643202163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_5
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 861
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352ad24c362246340800000000000000
+      internalID: 4856044110100669011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_6
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 763
+        width: 144
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edaabd49a29be1050800000000000000
+      internalID: 5773255364872743646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_7
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 655
+        width: 74
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f5981351b88fe330800000000000000
+      internalID: 3742360110552880627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_8
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 673
+        width: 70
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a1fdfde57709d30800000000000000
+      internalID: 4436176882326510194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_9
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 728
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3b4340543ae9f60800000000000000
+      internalID: 8043045501348918214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_10
+      rect:
+        serializedVersion: 2
+        x: 1690
+        y: 488
+        width: 230
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb01988509116f80800000000000000
+      internalID: -8115177541988185107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_11
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 713
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d076814a230aa90800000000000000
+      internalID: -7304782915229512324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_12
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 528
+        width: 148
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad6449647fdbb050800000000000000
+      internalID: 5817489034754420134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_13
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 595
+        width: 68
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae371386c24c4640800000000000000
+      internalID: 5065497101255261861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_14
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 613
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b40ba54cdfe323e20800000000000000
+      internalID: 3328792334222143563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_15
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 618
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31bd80b33a1c26b0800000000000000
+      internalID: -5319848250523668163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_16
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 531
+        width: 87
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb36bf16a332c2f0800000000000000
+      internalID: -954143382459499558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_17
+      rect:
+        serializedVersion: 2
+        x: 1676
+        y: 608
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495f736fd61dd2b20800000000000000
+      internalID: 3111373187795383700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_18
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 542
+        width: 75
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb9f1455dbbeec90800000000000000
+      internalID: -7138561834421871650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_19
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 600
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540192157d3c27f10800000000000000
+      internalID: 2266088892067811397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_20
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 598
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d88d6ff906b8d30800000000000000
+      internalID: 4434744498233838960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_21
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 538
+        width: 76
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c90fc47948897e10800000000000000
+      internalID: 2195936142393543112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_22
+      rect:
+        serializedVersion: 2
+        x: 1683
+        y: 584
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a7747165a8e0120800000000000000
+      internalID: 2381993355287951989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_23
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 435
+        width: 96
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d9ab88fd5469dc50800000000000000
+      internalID: 6690489076200221142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_24
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 460
+        width: 78
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b79ce9dbe8b1f90800000000000000
+      internalID: -6981829852243854485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_25
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 529
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbbba21c14abd0a0800000000000000
+      internalID: -6855705567262164032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_26
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 458
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f66a08ce70c3e80800000000000000
+      internalID: -8197668509369077875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_27
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 494
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6042e0201ee88d510800000000000000
+      internalID: 1574165166819255302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_28
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 367
+        width: 162
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4e23bd4152e2ac0800000000000000
+      internalID: -3878121457612299043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 140
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1ceaa54e0cb11dc0800000000000000
+      internalID: -3669945451845850083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_30
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 439
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54de01bc81fe4c40800000000000000
+      internalID: 5498597781634208863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_31
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 161
+        width: 348
+        height: 318
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041557ddfe5eab600800000000000000
+      internalID: 484952728271147328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_32
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 404
+        width: 98
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ae774a9144197f0800000000000000
+      internalID: -607629597794112880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_33
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 49
+        width: 173
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb48bb2097e68f070800000000000000
+      internalID: 8140377792488113342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BackSpace01_34
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 0
+        width: 174
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373283e00b84064f0800000000000000
+      internalID: -837589609700908173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BackSpace01_0: 6271297882562881661
+      BackSpace01_1: -6965069390374696382
+      BackSpace01_10: -8115177541988185107
+      BackSpace01_11: -7304782915229512324
+      BackSpace01_12: 5817489034754420134
+      BackSpace01_13: 5065497101255261861
+      BackSpace01_14: 3328792334222143563
+      BackSpace01_15: -5319848250523668163
+      BackSpace01_16: -954143382459499558
+      BackSpace01_17: 3111373187795383700
+      BackSpace01_18: -7138561834421871650
+      BackSpace01_19: 2266088892067811397
+      BackSpace01_2: 4623535332387838393
+      BackSpace01_20: 4434744498233838960
+      BackSpace01_21: 2195936142393543112
+      BackSpace01_22: 2381993355287951989
+      BackSpace01_23: 6690489076200221142
+      BackSpace01_24: -6981829852243854485
+      BackSpace01_25: -6855705567262164032
+      BackSpace01_26: -8197668509369077875
+      BackSpace01_27: 1574165166819255302
+      BackSpace01_28: -3878121457612299043
+      BackSpace01_29: -3669945451845850083
+      BackSpace01_3: -8372348825235781286
+      BackSpace01_30: 5498597781634208863
+      BackSpace01_31: 484952728271147328
+      BackSpace01_32: -607629597794112880
+      BackSpace01_33: 8140377792488113342
+      BackSpace01_34: -837589609700908173
+      BackSpace01_4: -6808627439643202163
+      BackSpace01_5: 4856044110100669011
+      BackSpace01_6: 5773255364872743646
+      BackSpace01_7: 3742360110552880627
+      BackSpace01_8: 4436176882326510194
+      BackSpace01_9: 8043045501348918214
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
