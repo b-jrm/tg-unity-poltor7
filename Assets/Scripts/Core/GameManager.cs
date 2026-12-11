@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 [System.Serializable]
 public class SaveData
 {
-    public string scene = "Level1_ElFondo";
+    public string scene = "1_capsule";
     public float health = 100f;
     public float nutrition = 100f;
     public List<ItemEntry> items = new List<ItemEntry>();

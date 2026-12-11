@@ -38,6 +38,12 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Image keyItemSlotPrefab;
     [SerializeField] private Vector2 keyItemSize = new Vector2(64f, 64f);
 
+    [Header("Game Over")]
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private float deathAnimationDuration = 1.5f;
+
+    private bool gameOverShown = false;
+
     private float healthTarget = 1f;
     private float nutritionTarget = 1f;
     private Image healthFill;
@@ -73,6 +79,9 @@ public class HUDController : MonoBehaviour
         ApplyBarColors();
 
         if (messageText != null) messageText.alpha = 0f;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
     }
 
     private void OnDestroy()
@@ -223,7 +232,7 @@ public class HUDController : MonoBehaviour
         messageRoutine = null;
     }
 
-    public void ConnectPlayer(GameObject player)
+    public void ConnectPlayerBK(GameObject player)
     {
         if (player == null)
         {
@@ -253,6 +262,52 @@ public class HUDController : MonoBehaviour
             SetNutrition(playerStats.nutrition, playerStats.maxNutrition);
     }
 
+    public void ConnectPlayer(GameObject player)
+    {
+        if (player == null)
+        {
+            Debug.LogError("HUDController: el jugador es null.");
+            return;
+        }
+
+        // Desconectar eventos del jugador anterior, si existía.
+        if (playerHealth != null)
+        {
+            playerHealth.OnChanged -= HandleHealthChanged;
+            playerHealth.onDeath.RemoveListener(ShowGameOver);
+        }
+
+        playerHealth = player.GetComponent<Health>();
+        playerStats = player.GetComponent<PlayerStats>();
+
+        if (playerHealth == null)
+        {
+            Debug.LogError("HUDController: Ike no tiene componente Health.");
+            return;
+        }
+
+        // Escuchar cambios de salud.
+        playerHealth.OnChanged += HandleHealthChanged;
+
+        // Escuchar cuando la salud llegue a cero.
+        playerHealth.onDeath.AddListener(ShowGameOver);
+
+        // Actualizar la barra inmediatamente.
+        HandleHealthChanged(
+            playerHealth.Current,
+            playerHealth.maxHealth
+        );
+
+        if (playerStats != null)
+            SetNutrition(playerStats.nutrition, playerStats.maxNutrition);
+
+        // Reiniciar el estado visual del Game Over al conectar un jugador.
+        gameOverShown = false;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+    }
+
     private void HandleHealthChanged(float current, float max)
     {
         SetHealth(current, max);
@@ -261,7 +316,54 @@ public class HUDController : MonoBehaviour
     private void OnDisable()
     {
         if (playerHealth != null)
+        {
             playerHealth.OnChanged -= HandleHealthChanged;
+            playerHealth.onDeath.RemoveListener(ShowGameOver);
+        }
+    }
+
+    private void ShowGameOver()
+    {
+        if (gameOverShown) return;
+
+        gameOverShown = true;
+
+        Debug.Log("GAME OVER: Ike ha perdido toda su salud.");
+
+        // Bloquear los controles del jugador.
+        PlayerController.InputEnabled = false;
+
+        // Esperar a que termine la animación de muerte.
+        StartCoroutine(GameOverRoutine());
+    }
+
+    private IEnumerator GameOverRoutine()
+    {
+        // Esperar mientras Ike termina de caer.
+        yield return new WaitForSeconds(deathAnimationDuration);
+
+        // Mostrar el panel.
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+
+        // Pausar el juego después de la animación.
+        Time.timeScale = 0f;
+    }
+
+    public void OnRetryClicked()
+    {
+        Time.timeScale = 1f;
+
+        if (GameManager.I != null)
+            GameManager.I.Retry();
+    }
+
+    public void OnMainMenuClicked()
+    {
+        Time.timeScale = 1f;
+
+        if (GameManager.I != null)
+            GameManager.I.GoToMenu();
     }
 
 }
