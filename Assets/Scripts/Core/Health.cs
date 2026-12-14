@@ -3,7 +3,7 @@ using UnityEngine.Events;
 public class Health : MonoBehaviour
 {
     public float maxHealth = 100f;
-    public UnityEvent onDeath;
+    public UnityEvent onDeath = new UnityEvent();
     public float Current { get; private set; }
     public bool IsDead => Current <= 0f;
     public event System.Action<float, float> OnChanged; // (actual, maximo)
@@ -19,28 +19,30 @@ public class Health : MonoBehaviour
         Current = Mathf.Clamp(value, 0f, maxHealth);
         OnChanged?.Invoke(Current, maxHealth);
     }
-    public void TakeDamage(float amount)
+   public void TakeDamage(float amount)
     {
-        //Debug.Log(
-        //    $"[DAÑO] Objeto: {gameObject.name} | " +
-        //    $"Daño recibido: {amount} | " +
-        //    $"Salud antes: {Current}/{maxHealth}"
-        //);
+        Debug.Log($"Health.TakeDamage: amount={amount}, Current={Current}");
 
         if (IsDead || amount <= 0f)
+        {
+            Debug.LogWarning("Health.TakeDamage cancelado.");
             return;
+        }
 
         Current = Mathf.Max(0f, Current - amount);
 
-        //Debug.Log(
-        //    $"[DAÑO] Salud después: {Current}/{maxHealth}"
-        //);
-
         OnChanged?.Invoke(Current, maxHealth);
 
+        Debug.Log($"Salud actualizada: {Current}");
+
         if (Current <= 0f)
+        {
+            Debug.Log("Health: ejecutando evento onDeath.");
+
             onDeath?.Invoke();
+        }
     }
+
     public void Heal(float amount)
     {
         //Debug.Log("Heal(float amount [" + amount + "])");

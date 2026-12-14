@@ -25,7 +25,7 @@ public class MainMenu : MonoBehaviour
     }
     public void PlayGame()
     {
-        SceneManager.LoadScene("Start");
+        SceneManager.LoadScene("1_capsule");
     }
 
     public void LoadGame()

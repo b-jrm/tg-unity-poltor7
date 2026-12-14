@@ -19927,12 +19927,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1170350056}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29.06, y: -8.57254, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.067695, y: -0.09709706, z: 0}
+  m_LocalScale: {x: 0.16117854, y: 0.15350337, z: 0.16117854}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 4770288848900313295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1170350059
 MonoBehaviour:
@@ -19946,9 +19946,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6c4dc9e363de143acbbdab82ed57fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  nextScene: 1_room_2
+  nextScene: 1_capsule
   requiredFlag: 
   requiredItem: 
+  promptMessage: Press E para abrir
 --- !u!1 &1172259400
 GameObject:
   m_ObjectHideFlags: 0
@@ -28930,9 +28931,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5871352245328327299, guid: ee9f6fe751d9f394c8a11863595c410c,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1170350058}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee9f6fe751d9f394c8a11863595c410c, type: 3}
+--- !u!4 &4770288848900313295 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5871352245328327299, guid: ee9f6fe751d9f394c8a11863595c410c,
+    type: 3}
+  m_PrefabInstance: {fileID: 4770288848900313294}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6074849975839609575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29045,7 +29056,6 @@ SceneRoots:
   - {fileID: 1542965555}
   - {fileID: 6074849975839609575}
   - {fileID: 35514779}
-  - {fileID: 1170350058}
   - {fileID: 4770288848900313294}
   - {fileID: 203078906}
   - {fileID: 644840923}

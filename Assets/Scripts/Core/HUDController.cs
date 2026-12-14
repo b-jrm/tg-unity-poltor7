@@ -264,6 +264,7 @@ public class HUDController : MonoBehaviour
 
     public void ConnectPlayer(GameObject player)
     {
+
         if (player == null)
         {
             Debug.LogError("HUDController: el jugador es null.");
@@ -286,11 +287,23 @@ public class HUDController : MonoBehaviour
             return;
         }
 
+        Debug.Log(
+            $"HUD conectado. Health ID: {playerHealth.GetInstanceID()}"
+        );
+
         // Escuchar cambios de salud.
         playerHealth.OnChanged += HandleHealthChanged;
 
+        if (playerHealth.onDeath == null)
+        {
+            Debug.LogError("HUDController: onDeath es null.");
+            return;
+        }
+
         // Escuchar cuando la salud llegue a cero.
         playerHealth.onDeath.AddListener(ShowGameOver);
+
+        Debug.Log("HUDController: evento onDeath conectado correctamente.");
 
         // Actualizar la barra inmediatamente.
         HandleHealthChanged(
@@ -313,57 +326,69 @@ public class HUDController : MonoBehaviour
         SetHealth(current, max);
     }
 
-    private void OnDisable()
+    private void OnEnable()
     {
-        if (playerHealth != null)
-        {
-            playerHealth.OnChanged -= HandleHealthChanged;
-            playerHealth.onDeath.RemoveListener(ShowGameOver);
-        }
+        if (playerHealth == null)
+            return;
+
+        playerHealth.OnChanged -= HandleHealthChanged;
+        playerHealth.OnChanged += HandleHealthChanged;
+
+        playerHealth.onDeath.RemoveListener(ShowGameOver);
+        playerHealth.onDeath.AddListener(ShowGameOver);
     }
 
     private void ShowGameOver()
     {
-        if (gameOverShown) return;
+        Debug.Log("HUD: ShowGameOver ejecutado.");
+
+        if (gameOverShown)
+            return;
 
         gameOverShown = true;
 
-        Debug.Log("GAME OVER: Ike ha perdido toda su salud.");
-
-        // Bloquear los controles del jugador.
         PlayerController.InputEnabled = false;
 
-        // Esperar a que termine la animación de muerte.
+        if (gameOverPanel == null)
+        {
+            Debug.LogError("HUDController: GameOverPanel no está asignado.");
+            return;
+        }
+
         StartCoroutine(GameOverRoutine());
     }
 
     private IEnumerator GameOverRoutine()
     {
-        // Esperar mientras Ike termina de caer.
-        yield return new WaitForSeconds(deathAnimationDuration);
+        Debug.Log("GameOverRoutine: esperando animación de muerte.");
 
-        // Mostrar el panel.
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(true);
+        yield return new WaitForSecondsRealtime(deathAnimationDuration);
 
-        // Pausar el juego después de la animación.
+        gameOverPanel.SetActive(true);
+
+        Debug.Log("GameOverPanel activado.");
+
         Time.timeScale = 0f;
     }
 
     public void OnRetryClicked()
     {
+        Debug.Log("GameOverPanel->OnRetryClicked()");
         Time.timeScale = 1f;
 
         if (GameManager.I != null)
             GameManager.I.Retry();
+        else Debug.Log("GameManager NULL");
     }
 
     public void OnMainMenuClicked()
     {
+        Debug.Log("GameOverPanel->OnMainMenuClicked()");
         Time.timeScale = 1f;
 
         if (GameManager.I != null)
             GameManager.I.GoToMenu();
+        else Debug.Log("GameManager NULL");
     }
 
 }

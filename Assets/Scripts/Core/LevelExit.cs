@@ -17,6 +17,9 @@ public class LevelExit : MonoBehaviour
 
     [SerializeField] private string promptMessage = "Press E para abrir";
 
+    [Header("Punto de aparición")]
+    public string destinationSpawnId;
+
     private GameObject player;
     private bool used;
 
@@ -50,7 +53,8 @@ public class LevelExit : MonoBehaviour
         { HUDController.Msg("You need an access card."); return; }
 
         used = true;
-        GameManager.I.CompleteLevel(player, nextScene);
+        Debug.Log("nextScene: "+nextScene+", destinationSpawnId: "+destinationSpawnId);
+        GameManager.I.CompleteLevel(player, nextScene, destinationSpawnId);
     }
 
     private static bool InteractPressed()

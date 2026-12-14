@@ -6,16 +6,13 @@ public class FallDeathDetector : MonoBehaviour
 {
     [Header("Referencias")]
     [SerializeField] private Health playerHealth;
+    [SerializeField] private Ladder playerLadder;
     [SerializeField] private Rigidbody2D playerRb;
-    [SerializeField] private Transform groundCheck;
-
-    [Header("Detección del suelo")]
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private Vector2 groundCheckSize = new Vector2(0.35f, 0.12f);
-    [SerializeField] private float groundedTolerance = 0.08f;
+    [SerializeField] private PlayerController2D playerController;
 
     [Header("Configuración de caída")]
-    [SerializeField] private float fallDeathDistance = 4f;
+    [SerializeField] private float fallDeathDistance = 20f;
+    [SerializeField] private float groundedTolerance = 1.08f;
 
     [Header("Depuración")]
     [SerializeField] private bool showDebug = true;
@@ -29,29 +26,29 @@ public class FallDeathDetector : MonoBehaviour
         if (playerHealth == null)
             playerHealth = GetComponent<Health>();
 
+        if(playerLadder == null)
+            playerLadder = GetComponent<Ladder>();
+
         if (playerRb == null)
             playerRb = GetComponent<Rigidbody2D>();
 
-        if (playerHealth == null || playerRb == null || groundCheck == null)
+        if (playerController == null)
+            playerController = GetComponent<PlayerController2D>();
+
+        if (playerHealth == null ||
+            playerRb == null ||
+            playerController == null)
         {
             Debug.LogError("FallDeathDetector: faltan referencias.", this);
             enabled = false;
             return;
         }
 
-        if (IsGrounded())
-        {
+        if (playerController.grounded)
             lastGroundedTime = Time.time;
-        }
-        else
-        {
-            // Ike comienza la escena en el aire.
-            fallStartY = transform.position.y;
-            trackingFall = true;
-        }
 
         if (showDebug)
-            Debug.Log("FallDetector iniciado.", this);
+            Debug.Log("FallDeathDetector iniciado correctamente.", this);
     }
 
     private void FixedUpdate()
@@ -59,10 +56,25 @@ public class FallDeathDetector : MonoBehaviour
         if (playerHealth.IsDead)
             return;
 
-        bool grounded = IsGrounded();
+        if (showDebug)
+        {
+            Debug.Log("FallDeathDetector: playerLadder.onLadder => " + playerLadder.onLadder);
+            Debug.Log("FallDeathDetector: playerController.usingLadder => " + playerController.usingLadder);
+            Debug.Log("FallDeathDetector: playerController.IsJumping => " + playerController.IsJumping);
+        }
 
-        // Confirmar contacto estable con el suelo.
-        if (grounded)
+        // Ignorar los saltos voluntarios o interaccion con escaleras.
+        if (playerController.IsJumping || playerController.usingLadder || playerLadder.onLadder)
+        {
+            Debug.Log("FallDeathDetector --> Ike esta saltando o interactuando en escaleras.");
+            trackingFall = false;
+            fallStartY = transform.position.y;
+            lastGroundedTime = Time.time;
+            return;
+        }
+
+        // Ike está sobre una plataforma.
+        if (playerController.grounded)
         {
             lastGroundedTime = Time.time;
 
@@ -77,24 +89,30 @@ public class FallDeathDetector : MonoBehaviour
             return;
         }
 
-        // Permitir pequeños errores de detección.
+        // Tolerancia para evitar falsas detecciones.
         if (Time.time - lastGroundedTime <= groundedTolerance)
             return;
 
-        // Comenzar a medir cuando Ike realmente desciende.
+        // Comenzar a medir cuando Ike cae.
         if (!trackingFall && playerRb.linearVelocity.y < 0f)
         {
             fallStartY = transform.position.y;
             trackingFall = true;
 
             if (showDebug)
-                Debug.Log("Ike comenzó a caer. Altura: " + fallStartY, this);
+                Debug.Log("Ike comenzó a caer desde: " + fallStartY, this);
         }
 
         if (!trackingFall || playerRb.linearVelocity.y >= 0f)
             return;
 
         float fallDistance = fallStartY - transform.position.y;
+
+        if (showDebug)
+        {
+            Debug.Log("Ike: fallDistance => " + fallDistance);
+            Debug.Log("Ike: fallDeathDistance => " + fallDeathDistance);
+        }
 
         if (fallDistance >= fallDeathDistance)
         {
@@ -105,29 +123,9 @@ public class FallDeathDetector : MonoBehaviour
                 this
             );
 
-            playerHealth.TakeDamage(playerHealth.Current);
+            Debug.Log("Caída: aplicando daño mediante PlayerController2D.");
+
+            playerController.TakeDamage(playerHealth.Current);
         }
-    }
-
-    private bool IsGrounded()
-    {
-        return Physics2D.OverlapBox(
-            groundCheck.position,
-            groundCheckSize,
-            0f,
-            groundLayer
-        ) != null;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (groundCheck == null) return;
-
-        Gizmos.color = Color.yellow;
-
-        Gizmos.DrawWireCube(
-            groundCheck.position,
-            groundCheckSize
-        );
     }
 }

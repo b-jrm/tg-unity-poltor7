@@ -50,46 +50,36 @@ public class Ladder : MonoBehaviour
         if (!onLadder)
             return;
 
-        // Subir o bajar sin multiplicar por deltaTime.
         rb.linearVelocity = new Vector2(
             rb.linearVelocity.x,
             verticalInput * climbSpeed
         );
-
-        //if (animator != null)
-        //{
-        //    animator.SetBool("onLadder", true);
-        //    animator.SetFloat("vSpeed", Mathf.Abs(verticalInput));
-        //}
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        // Debug.Log("Ike detecta => " + collision.name);
-
         if (!collision.CompareTag("Ladder"))
             return;
 
-        // Debug.Log("Mathf.Abs(verticalInput) => " + Mathf.Abs(verticalInput));
-        // Debug.Log("onLadder => " + onLadder);
-        // Activar la escalada al pulsar arriba o abajo.
         if (!onLadder && Mathf.Abs(verticalInput) > 0)
         {
             onLadder = true;
             rb.gravityScale = 0f;
 
             if (playerController != null)
+            {
                 playerController.usingLadder = true;
-
-            //if (animator != null)
-            //    animator.SetBool("onLadder", true);
+                playerController.IsJumping = false;
+            }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Ladder") || !onLadder)
+        if (!collision.CompareTag("Ladder"))
             return;
+
+        bool wasClimbing = onLadder;
 
         onLadder = false;
         rb.gravityScale = normalGravity;
@@ -97,14 +87,10 @@ public class Ladder : MonoBehaviour
         if (playerController != null)
             playerController.usingLadder = false;
 
-        //if (animator != null)
-        //{
-        //    animator.SetBool("onLadder", false);
-        //    animator.SetFloat("vSpeed", 0f);
-        //}
-
-        // Pequeño impulso al salir si Ike está en el aire.
-        if (playerController != null && !playerController.grounded)
+        // Impulso al salir si estaba escalando y está en el aire.
+        if (wasClimbing &&
+            playerController != null &&
+            !playerController.grounded)
         {
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,

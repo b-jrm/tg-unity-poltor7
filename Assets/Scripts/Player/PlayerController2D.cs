@@ -11,6 +11,7 @@ public class PlayerController2D : MonoBehaviour
     public float walkSpeed = 3f;
     public float runSpeed = 5.5f;
     public float jumpForce = 10f;
+    public bool IsJumping { get; set; }
 
     [Header("Suelo")]
     public LayerMask groundLayer;             // marcar la capa "Ground"
@@ -44,6 +45,11 @@ public class PlayerController2D : MonoBehaviour
         // Usar el componente Health como única fuente de salud.
         playerHealth = GetComponent<Health>();
 
+        if (playerHealth != null)
+        {
+            playerHealth.onDeath.AddListener(HandleDeath);
+        }
+
         rb.freezeRotation = true;
 
         if (playerHealth == null)
@@ -74,9 +80,17 @@ public class PlayerController2D : MonoBehaviour
 
         if (h != 0f && !busy) sr.flipX = h < 0f;     // los sprites miran a la derecha
 
+        // Confirmar aterrizaje.
+        // No cancelar el salto mientras Ike todavía está subiendo.
+        if (grounded && rb.linearVelocity.y <= 0.1f)
+        {
+            IsJumping = false;
+        }
+
         // Saltar
         if (kb.spaceKey.wasPressedThisFrame && grounded && !busy)
         {
+            IsJumping = true;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             anim.ResetTrigger("Jump");
             Trigger("Jump");
@@ -125,38 +139,31 @@ public class PlayerController2D : MonoBehaviour
     // Llamado por enemigos, trampas y otros sistemas de daño.
     public void TakeDamage(float dmg)
     {
-        if (dead) return;
+        Debug.Log($"TakeDamage recibido. dead={dead}, dmg={dmg}, Health={playerHealth?.Current}");
+
+        if (dead)
+        {
+            Debug.LogWarning("TakeDamage cancelado: Ike ya está marcado como muerto.");
+            return;
+        }
 
         if (playerHealth == null)
         {
-            Debug.LogError(
-                "Ike no tiene el componente Health. No se puede aplicar el daño.",
-                this
-            );
+            Debug.LogError("TakeDamage cancelado: playerHealth es null.");
             return;
         }
 
-        if (dmg <= 0f) return;
+        if (dmg <= 0f)
+            return;
 
-        // Aplicar daño a la salud que utiliza la barra del HUD.
         playerHealth.TakeDamage(dmg);
 
-        //Debug.Log(
-        //    $"Ike recibe {dmg} de daño. Salud: " +
-        //    $"{playerHealth.Current}/{playerHealth.maxHealth}"
-        //);
+        Debug.Log($"Salud después del daño: {playerHealth.Current}");
 
-        // Comprobar si Ike murió.
-        if (playerHealth.IsDead)
+        if (!playerHealth.IsDead)
         {
-            dead = true;
-            rb.linearVelocity = Vector2.zero;
-            Trigger("Die");
-            return;
+            Trigger("Hurt");
         }
-
-        // Animación de daño si sigue vivo.
-        Trigger("Hurt");
     }
 
     // Helpers: no fallan si el Animator no tiene ese parametro
@@ -168,4 +175,33 @@ public class PlayerController2D : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere((Vector2)transform.position + groundCheckOffset, groundCheckRadius);
     }
+
+    private void HandleDeath()
+{
+        if (dead) return;
+
+        dead = true;
+        IsJumping = false;
+
+        // Detener completamente el movimiento.
+        rb.linearVelocity = Vector2.zero;
+
+        // Detener animaciones de movimiento.
+        SetBool("Walk", false);
+        SetBool("Run", false);
+
+        // Ejecutar animación de muerte.
+        Trigger("Die");
+
+        Debug.Log("PlayerController2D: Ike ha muerto.");
+    }
+
+    private void OnDestroy()
+    {
+        if (playerHealth != null)
+        {
+            playerHealth.onDeath.RemoveListener(HandleDeath);
+        }
+    }
+
 }
